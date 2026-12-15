@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FRWPVF8Y1B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-FRWPVF8Y1B');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why DNS zone transfers (AXFR) are informational or out of scope</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="writeup-post">
+<main>
+<h1>Why DNS zone transfers (AXFR) are typically considered informational or out-of-scope?</h1>
+<p class="meta">Published: 15.12.2026</p>
+<div class="content">
+<p>DNS zone transfers (AXFR) are typically considered informational or out-of-scope in bug bounty programs because the data exposed is usually already public. While it reflects a DNS misconfiguration, programs prioritize demonstrable security impact over simple reconnaissance findings.</p>
+<p><em><strong>Key Reasons Programs Reject Standalone AXFR Reports</strong></em></p>
+<ul>
+<li><strong>Publicly Discoverable Data:</strong> External DNS records (A, AAAA, CNAME, MX, TXT) are meant to be queried by the public. Attackers can already map out most of this infrastructure using Certificate Transparency (CT) logs, passive DNS databases, and subdomain brute-forcing.</li>
+<li><strong>Lack of Direct Security Impact:</strong> Simply knowing the names and IP addresses of public servers does not compromise confidentiality, integrity, or availability on its own. Bug bounties pay for exploitable vulnerabilities, not enumeration shortcuts.</li>
+<li><strong>Intentional Configuration:</strong> Some organizations intentionally leave AXFR enabled on certain public zones to simplify troubleshooting, assist partners, or support distributed DNS setups, meaning it is not always an accidental leak.</li>
+<li><strong>High Volume of Automated Noise:</strong> Because checking for AXFR (<code>dig axfr</code>) takes seconds and is built into almost every automated reconnaissance script, triage teams get flooded with low-effort reports for it.</li>
+</ul>
+<p><em><strong>When AXFR Does Become a Valid Bug</strong></em></p>
+<p>Triage teams will usually accept an AXFR report if you can prove tangible security impact beyond just listing public subdomains:</p>
+<ul>
+<li><strong>Internal Infrastructure Exposure (Split-Horizon Leak):</strong> The zone transfer leaks internal RFC 1918 IP addresses (e.g., 10.x.x.x, 192.168.x.x), internal Active Directory domain controllers, or private intranet hostnames that should never be visible from the internet.</li>
+<li><strong>Sensitive Data in TXT Records:</strong> The dump reveals unencrypted secrets, API keys, internal tokens, or sensitive architectural notes stored inside TXT records.</li>
+<li><strong>Chained Exploitation:</strong> You use a hidden, unindexed subdomain discovered strictly via the AXFR dump to find and exploit an actual vulnerability (such as a subdomain takeover, an unauthenticated admin panel, or an exposed staging environment with default credentials). In this case, you report the resulting vulnerability and mention AXFR as your discovery method.</li>
+</ul>
+<p><br></p>
+</div>
+</main>
+<script src="../js/nav.js"></script>
+</body>
+</html>
