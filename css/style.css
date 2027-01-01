@@ -149,3 +149,13 @@ section h2 {
   margin: 2rem 0;
   display: block;
 }
+
+.writeup-post .content .centered {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.writeup-post .content .screenshot {
+  max-width: 100%;
+  height: auto;
+}
